@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMEN STUDIO — Contemporary Photography &amp; Art Direction</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="44a521684a1bda12===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#171717',
+        'on-primary': '#F3F0E9',
+        'primary-container': '#313030',
+        'on-primary-container': '#F3F0E9',
+        'accent': '#A13D35',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDEA',
+        'on-accent-container': '#630F0D',
+        'background': '#F3F0E9',
+        'on-background': '#171717',
+        'surface': '#F3F0E9',
+        'on-surface': '#171717',
+        'surface-container-lowest': '#FEFCF9',
+        'surface-container-low': '#EDE9E0',
+        'surface-container': '#E5E2DB',
+        'surface-container-high': '#DCD8CF',
+        'surface-container-highest': '#D2CEC5',
+        'on-surface-variant': '#474742',
+        'outline': '#787771',
+        'outline-variant': '#C9C6C0',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'inverse-surface': '#171717',
+        'inverse-on-surface': '#F3F0E9',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section': '96px',
+        'section-lg': '128px',
+        'page-margin': '48px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-2.4px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '500' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-md': ['30px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'image-hover': '600ms',
+        'reveal-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'image-hover': '0ms',
+        'reveal-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+        'image-hover': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'reveal-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <!-- Subtle analog film grain overlay -->
+  <svg class="pointer-events-none fixed inset-0 w-full h-full z-50 opacity-[0.035]" aria-hidden="true">
+    <filter id="lumen-film-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#lumen-film-grain)"></rect>
+  </svg>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-variant">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-gutter-lg flex items-center justify-between gap-gutter-lg">
+
+        <!-- Wordmark -->
+        <a href="#top" class="font-label text-label-lg uppercase tracking-widest text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">LUMEN STUDIO</span>
+        </a>
+
+        <!-- Availability Indicator (Desktop) -->
+        <div class="hidden lg:flex items-center gap-gutter-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+          <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">AVAILABLE FOR PROJECTS</span>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Main menu" class="hidden md:block">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex items-center gap-gutter-xl">
+            <li>
+              <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">WORK</span>
+              </a>
+            </li>
+            <li>
+              <a href="#about" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">ABOUT</span>
+              </a>
+            </li>
+            <li>
+              <a href="#services" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">SERVICES</span>
+              </a>
+            </li>
+            <li>
+              <a href="#contact" class="font-label text-label-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-sm">CONTACT</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden font-label text-label-sm uppercase text-on-surface border border-outline-variant px-gutter-md py-gutter-xs hover:border-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">MENU</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" hidden class="md:hidden border-t border-outline-variant bg-surface px-page-margin-mobile py-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">AVAILABLE FOR PROJECTS</span>
+          </div>
+          <nav aria-label="Mobile menu">
+            <ul class="flex flex-col gap-gutter-md">
+              <li><a href="#work" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-accent"><span data-design-text-token="label-lg">WORK</span></a></li>
+              <li><a href="#about" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-accent"><span data-design-text-token="label-lg">ABOUT</span></a></li>
+              <li><a href="#services" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-accent"><span data-design-text-token="label-lg">SERVICES</span></a></li>
+              <li><a href="#contact" class="mobile-nav-link font-label text-label-lg uppercase text-on-surface hover:text-accent"><span data-design-text-token="label-lg">CONTACT</span></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin pt-section-sm pb-section lg:pb-section-lg">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Asymmetric Editorial Headline overlapping photography -->
+          <div class="lg:col-span-8 lg:row-start-1 lg:col-start-1 z-10 bg-surface pr-gutter-lg pb-gutter-lg lg:pr-gutter-xl lg:pb-gutter-xl">
+            <p class="font-mono text-mono-sm uppercase text-accent pb-gutter-md" data-design-text-token="mono-sm">
+              00 / PARIS — INDEPENDENT PHOTOGRAPHY STUDIO
+            </p>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile lg:text-display-xl text-on-surface uppercase text-balance">WE FRAME WHAT MATTERS.</h1>
+          </div>
+
+          <!-- Full-width / Asymmetric Cinematic Fashion Portrait -->
+          <div class="lg:col-span-10 lg:col-start-3 lg:row-start-1 lg:pt-section-sm">
+            <figure class="relative bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJMhQ6ud73URgbdBa3D01nMTHuk2qcZCKQAp99crFvXkRv28O34c7L6yTzf_bLphoNdZ_QuJcBCoiZBVtl9YgjjqIgO925NQR40lNG5SJZy6SAXdWHl5WrTtv249dHMRGTyvwnMQ7o_6tav1a979fuWog3tgyyD5tMZ1gD-4czpiAviv8ajC3DZh8Wf7lQGQ7yXl9wejOx72UtbwjXTbmSUgvGywBshvp0ZZdxhJ7jM0S5oFldbaoE44nh0W6fXA" alt="Editorial fashion portrait in dramatic afternoon gallery light" class="w-full aspect-[16/10] lg:aspect-[16/9] object-cover" data-stitch-original-src="98ff6cebe2eaff6a===../../images/hero_fashion_portrait.jpg">
+            </figure>
+          </div>
+
+          <!-- Supporting Text & Scroll Indicator (Asymmetric Bottom Row) -->
+          <div class="lg:col-span-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg pt-gutter-lg items-end">
+            <div class="lg:col-span-5 lg:col-start-1">
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">An independent creative photography and art direction practice crafting tactile visual narratives for international fashion publications, cultural institutions, and discerning brands.</p>
+            </div>
+
+            <div class="lg:col-span-3 lg:col-start-10 flex items-center lg:justify-end gap-gutter-md">
+              <a href="#work" class="group inline-flex items-center gap-gutter-md font-mono text-mono-sm uppercase text-on-surface hover:text-accent transition-colors duration-state-change">
+                <span class="w-8 h-px bg-primary group-hover:bg-accent transition-colors duration-state-change" aria-hidden="true"></span>
+                <span data-design-text-token="mono-sm">SCROLL TO EXPLORE</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. SELECTED WORKS -->
+      <section id="work" class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-section lg:py-section-lg border-t border-outline-variant">
+        <!-- Section Header -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md pb-section-sm lg:pb-section items-baseline">
+          <div class="lg:col-span-8">
+            <h2 class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">
+              SELECTED WORKS — 2024 / 2026
+            </h2>
+          </div>
+          <div class="lg:col-span-4 lg:text-right">
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">INDEX [01 — 06]</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric 12-Column Editorial Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-y-section-sm lg:gap-y-section gap-x-gutter-lg lg:gap-x-gutter-xl items-start">
+
+          <!-- Project 01: AFTER THE LIGHT -->
+          <article class="md:col-span-7">
+            <a href="#project-after-the-light" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="AFTER THE LIGHT" data-project-category="Fashion Editorial" data-project-year="2026" data-project-note="Commissioned for Autumn Issue, shot on medium-format Portra 400 in Marseille." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBvo8GCk7R_mzsAxltYbeIMKFm_mzQil8vZunM7Tkz9R38nfsINTWWOpJ8G2ht_X-G2x1TdFU-99IiyIghpC5kXgauy4pbQCCXxNB2rwks6er_3-yviOcj_g-xcghlxivApIVraZlO-WjuK9qiIJlF36LhKDxNgMOn4UMxSsyB_D9_iFZ3n0qR6BhTee5_FY6CbOuvPoRch5CyTf-s-HLBSur2epsrPLnL0Bmp_9mfLcHFwWwFPv1YjR7jqAaNt" alt="After The Light — Fashion Editorial" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="eff3855619e5d3f8===../../images/work_after_the_light.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">AFTER THE LIGHT</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2026</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Fashion Editorial</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Marseille / 120mm Film →</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 02: SILENT MOVEMENT -->
+          <article class="md:col-span-4 md:col-start-9 md:pt-section">
+            <a href="#project-silent-movement" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="SILENT MOVEMENT" data-project-category="Portrait Photography" data-project-year="2025" data-project-note="Silver-gelatin movement studies with contemporary choreographers in Brussels." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxqRGddcj4tAsp3ao18cqAgE5vna55u-iThJqNr4NLkxx5eSSu34yTafTgl84LnFLR60P9OzhiUHCP_0S34POwFI8e_4PHFb7ZXfBT0Q4ysGUHn3-kBdCIlq9gxYbPgzZgMpfuI657yW1qGXiYpjosdgt2ap-ACx1_fuzpujg9763wWUoSsyQQU8pZUeSVdwMJ0qh9OP4Ve7GYtoAkvwCb-_INmTj_KI-AnvFgboUVvLlutrwTYtAKRYpaKEuS" alt="Silent Movement — Portrait Photography" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="87d02e7cc6bf3213===../../images/work_silent_movement.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">SILENT MOVEMENT</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Portrait Photography</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Brussels / Silver Gelatin →</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 03: RAW MATERIAL -->
+          <article class="md:col-span-5 md:col-start-2">
+            <a href="#project-raw-material" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="RAW MATERIAL" data-project-category="Commercial Campaign" data-project-year="2025" data-project-note="Global outerwear and architectural stone still-life campaign for Maison Verre." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWi6N6gNOEaibThnkkVHcUknFC76ApubTGRnayXI3lzN45z1H3z1IG7x-Pj10Bpf6nYM4D8UBQrncoELtCqoOK2ywFbGDjjnDKpTIPYaGM4Cn0Q3RMoBQqsCVC6WnkAxWHdZzaO9mUiF7AG2bkjQ9R9AyNg4bZytDz6qsIvBvHbjXMvKjQHbR-ZdwWbE0-Y8l1vS4ybvBOkSOf1wYLOsAqPa-uRnoO_x_LUqmHepZoRYrJOh69XkvCCCUR" alt="Raw Material — Commercial Campaign" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="6861c48c930f0c17===../../images/work_raw_material.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">RAW MATERIAL</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Commercial Campaign</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Milan / Maison Verre →</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 04: BETWEEN WORLDS -->
+          <article class="md:col-span-6 md:col-start-7 md:pt-section-sm">
+            <a href="#project-between-worlds" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="BETWEEN WORLDS" data-project-category="Art Direction" data-project-year="2025" data-project-note="Full visual direction and coastal location scouting across southern Camargue." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[16/9] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBllj74M2Xj4J0EJXHsSN1xVTe7o7N2-zyOX_cXEpfqgZvmNAE8OhJjTWBAlvS8f3VCY5Y3L_sdR1TJT5a2WxWgUdhGxmjWSbs0klmTJHDwNVeyB9ilcnoH3WTqNBmYQKYR_JedH3a8n4E9pewOeqPfhAENKrCUOVgnxLNbX3M6JmwY66H7uWRkGT2U4OWApdEuv-tD-FxttiLFzLJqzeC3WCRHI7f2Y8-K_l3npH_18ii4-mqThUTpCKtA1L8" alt="Between Worlds — Art Direction" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="323f98f465201a88===../../images/work_between_worlds.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">BETWEEN WORLDS</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2025</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Art Direction</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Camargue / 65mm Panorama →</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 05: NOCTURNE -->
+          <article class="md:col-span-4 md:col-start-1">
+            <a href="#project-nocturne" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="NOCTURNE" data-project-category="Personal Project" data-project-year="2024" data-project-note="After-hours architectural quietude across Paris, exhibited at Galerie du Jour." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[3/4] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDcZReWNDPnm9D08ai4443T8SqVZSmkGcZxCw9kPlG3OWzYyappzzKe8FDZA3olEYIM_NNHZvbCVpyg4d4TC00N-Rywerw-dAxAG5iwjLZtnoUf7cJBH84rthbEa7TkXMIYOA8KLRL1fm-1lyqFBnCT_eSowWByhCPnkGLXtXs_WwDcZI55IBwX1WbztOTzr_6Y-e6f5rPPe_l1rVIloZyvfqNVsylDTlS4Vhajb0UOmzINPhaheg" alt="Nocturne — Personal Project" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="98205ee501b06664===../../images/work_nocturne.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">NOCTURNE</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2024</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Personal Project</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Paris / Monograph →</span>
+              </div>
+            </a>
+          </article>
+
+          <!-- Project 06: HUMAN NATURE -->
+          <article class="md:col-span-7 md:col-start-6 md:pt-section-sm">
+            <a href="#project-human-nature" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" data-project-title="HUMAN NATURE" data-project-category="Documentary" data-project-year="2024" data-project-note="Intimate portraits of rural ceramicists and weavers in northern Kyoto." class="project-trigger group block bg-surface rounded-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+              <div class="relative aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAiWGKBMAA_pBPMRBJerbYRed_5YgtQLxsCpEQAm-XnThaM-mYMpDBWOu-E5AyCHO9VozZ5U3xOjF8gBHXoAWiR7YyWb_Klx6XuJiFIq0IeF3Il-gMCbPhWB9Nva1Jx0wSssyLEByGQLBG8EBRkN3FbstIDtD_bcSaIo-3n1_C6ALizh4xlVqgi9JU41s1zzeWuJTZci4oh4a5SKsnmNGZ9ntZNxO7GrOXa68_TJRfYrP3uQ_nTqKPieMk" alt="Human Nature — Documentary" class="w-full h-full object-cover transition-transform duration-image-hover ease-image-hover group-hover:scale-105" data-stitch-original-src="35e79ffd7ec0a4a6===../../images/work_human_nature.jpg">
+              </div>
+              <header class="pt-gutter-md flex items-baseline justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+                <h3 class="font-headline text-title-lg text-on-surface uppercase transition-colors duration-state-change group-hover:text-accent" data-design-text-token="title-lg">HUMAN NATURE</h3>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2024</span>
+              </header>
+              <div class="pt-gutter-xs flex items-baseline justify-between gap-gutter-md">
+                <p class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Documentary</p>
+                <span class="font-mono text-mono-sm text-accent uppercase opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change" data-design-text-token="mono-sm">Kyoto / Archival Series →</span>
+              </div>
+            </a>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. STUDIO PHILOSOPHY -->
+      <section id="about" class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-section lg:py-section-lg border-t border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-section-sm gap-x-gutter-xl items-start">
+
+          <!-- Asymmetric Large Typography -->
+          <div class="lg:col-span-10 lg:col-start-1">
+            <p class="font-label text-label-sm uppercase text-accent pb-gutter-md" data-design-text-token="label-sm">STUDIO PHILOSOPHY</p>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance" data-design-text-token="display-lg">
+              NOT JUST TAKING PICTURES. CREATING PERSPECTIVES.
+            </h2>
+          </div>
+
+          <!-- Editorial Image (Offset Left) -->
+          <div class="lg:col-span-5 lg:col-start-2">
+            <figure class="bg-surface-container-low overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfasjF9lLMGukA8byhetCBIjv7BzssJFWEJZco7wleSrhPDHIgd1QKDPcrg1c7WRs1FRq_q7huCzYhJex3N5PdjQWSnhHPV_q0dQiRGBBkUoicoi40zUoAErriTMHKXsiOv6ojOoCP2NdWAy60-reKGj948j1zNi-i3Y6KTlEv8ZH07tvPtMtqW9SBl-2GjcnIPwztYveVpy503QDKr6niVOytPHTkm8yEPYYX71xlLgddJFa6TYtR3GeUsFf6MA3P" alt="Vintage medium-format camera and contact sheets on a limestone studio table" class="w-full aspect-[3/4] object-cover" data-stitch-original-src="89d3006175e60206===../../images/philosophy_studio_still.jpg">
+              <figcaption class="pt-gutter-sm font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">
+                FIG. 07 — DARKROOM PROOFING, STUDIO ARCHIVE
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Philosophy Text (Offset Right) -->
+          <div class="lg:col-span-5 lg:col-start-8 lg:pt-section flex flex-col gap-gutter-lg">
+            <p class="font-body text-body-lg text-on-surface text-pretty" data-design-text-token="body-lg">
+              Founded in 2019 between Paris and Milan, Lumen Studio approaches every commission with the patience of a darkroom and the rigor of an independent print publication.
+            </p>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+              We reject disposable imagery. Working primarily with natural light, medium-format film, and tactile set architecture, we build visual worlds that linger long after the page is turned.
+            </p>
+            <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">EST. 2019</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant uppercase" data-design-text-token="mono-sm">48.8566° N, 2.3522° E</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. SERVICES -->
+      <section id="services" class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-section lg:py-section-lg border-t border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <div class="lg:col-span-4">
+            <h2 class="font-label text-label-sm uppercase text-on-surface pb-gutter-md" data-design-text-token="label-sm">SERVICES</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Full-cycle visual production from initial concept and casting through analog capture, darkroom proofing, and final print supervision.
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-outline-variant border-y border-outline-variant">
+              <li class="service-row group py-gutter-xl flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">01</span>
+                  <h3 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface group-hover:text-accent transition-colors duration-state-change" data-design-text-token="headline-lg">
+                    Fashion &amp; Editorial Photography
+                  </h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant md:max-w-xs text-pretty" data-design-text-token="body-md">
+                  Cover stories, seasonal lookbooks, and long-form fashion essays for print and digital monographs.
+                </p>
+              </li>
+
+              <li class="service-row group py-gutter-xl flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">02</span>
+                  <h3 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface group-hover:text-accent transition-colors duration-state-change" data-design-text-token="headline-lg">
+                    Commercial Campaigns
+                  </h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant md:max-w-xs text-pretty" data-design-text-token="body-md">
+                  Global brand campaigns, architectural still-life, and tactile product narratives with enduring craft.
+                </p>
+              </li>
+
+              <li class="service-row group py-gutter-xl flex flex-col md:flex-row md:items-baseline justify-between gap-gutter-md transition-colors duration-state-change">
+                <div class="flex items-baseline gap-gutter-lg">
+                  <span class="font-mono text-mono-sm text-accent tabular-nums" data-design-text-token="mono-sm">03</span>
+                  <h3 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface group-hover:text-accent transition-colors duration-state-change" data-design-text-token="headline-lg">
+                    Creative Direction
+                  </h3>
+                </div>
+                <p class="font-body text-body-md text-on-surface-variant md:max-w-xs text-pretty" data-design-text-token="body-md">
+                  End-to-end visual identity, set design, location scouting, and exhibition curation.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 6. CONTACT SECTION -->
+      <section id="contact" class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-section lg:py-section-lg border-t border-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end">
+
+          <div class="lg:col-span-8">
+            <p class="font-mono text-mono-sm uppercase text-accent pb-gutter-md" data-design-text-token="mono-sm">COMMISSIONS &amp; INQUIRIES</p>
+            <h2 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface uppercase text-balance" data-design-text-token="display-lg">
+              HAVE SOMETHING IN MIND?
+            </h2>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg lg:items-end">
+            <a href="mailto:hello@lumenstudio.art" class="font-headline text-headline-md text-on-surface border-b border-primary pb-gutter-xs hover:text-accent hover:border-accent transition-colors duration-state-change">
+              <span data-design-text-token="headline-md">hello@lumenstudio.art</span>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg uppercase text-on-surface-variant hover:text-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">INSTAGRAM — @LUMENSTUDIO.PARIS</span>
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- DISTINCTIVE FOOTER -->
+    <footer class="border-t border-outline-variant bg-surface">
+      <div class="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">
+          PARIS — 14 RUE DE TURENNE, 75004
+        </span>
+        <span class="font-mono text-mono-sm uppercase text-on-surface-variant" data-design-text-token="mono-sm">
+          © 2026 LUMEN STUDIO. ALL RIGHTS RESERVED.
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Minimal Project Preview Modal (triggered on project click) -->
+  <div id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title" class="fixed inset-0 z-50 bg-primary/80 flex items-center justify-center p-page-margin-mobile lg:p-page-margin">
+    <div class="bg-surface text-on-surface max-w-2xl w-full border border-primary p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div>
+          <p id="modal-meta" class="font-mono text-mono-sm uppercase text-accent" data-design-text-token="mono-sm"></p>
+          <h3 id="modal-title" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface uppercase pt-gutter-xs" data-design-text-token="headline-lg"></h3>
+        </div>
+        <button id="modal-close" type="button" class="font-label text-label-sm uppercase text-on-surface border border-outline-variant px-gutter-md py-gutter-xs hover:border-primary hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">CLOSE</span>
+        </button>
+      </div>
+      <img id="modal-image" src alt class="w-full max-h-96 object-cover bg-surface-container">
+      <p id="modal-note" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.hasAttribute('hidden');
+          if (isHidden) {
+            mobileMenu.removeAttribute('hidden');
+            menuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.setAttribute('hidden', '');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalTitle = document.getElementById('modal-title');
+      const modalMeta = document.getElementById('modal-meta');
+      const modalImage = document.getElementById('modal-image');
+      const modalNote = document.getElementById('modal-note');
+      const triggers = document.querySelectorAll('.project-trigger');
+
+      triggers.forEach(function (trigger) {
+        trigger.addEventListener('click', function (e) {
+          e.preventDefault();
+          const img = trigger.querySelector('img');
+          modalTitle.textContent = trigger.getAttribute('data-project-title') || '';
+          modalMeta.textContent = (trigger.getAttribute('data-project-category') || '') + ' — ' + (trigger.getAttribute('data-project-year') || '');
+          modalNote.textContent = trigger.getAttribute('data-project-note') || '';
+          if (img) {
+            modalImage.src = img.getAttribute('src');
+            modalImage.alt = img.getAttribute('alt');
+          }
+          modal.removeAttribute('hidden');
+        });
+      });
+
+      if (modalClose && modal) {
+        modalClose.addEventListener('click', function () {
+          modal.setAttribute('hidden', '');
+        });
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) {
+            modal.setAttribute('hidden', '');
+          }
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !modal.hasAttribute('hidden')) {
+            modal.setAttribute('hidden', '');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
